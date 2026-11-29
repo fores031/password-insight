@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="description" content="Локальный AI-анализатор надёжности пароля. Пароль не отправляется никуда.">
+  <title>AI-анализатор надёжности пароля</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span>Password<span class="brand-accent">AI</span> Lab</span>
+    </div>
+    <div class="privacy-chip" title="Анализ выполняется только в вашем браузере">
+      <span class="dot" aria-hidden="true"></span>
+      Локальный анализ · данные не отправляются
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <h1>Насколько надёжен ваш пароль?</h1>
+      <p>
+        Введите пароль — локальная AI-модель оценит энтропию, найдёт шаблоны,
+        словарные слова и уязвимости. Ни один символ не покидает браузер.
+      </p>
+    </section>
+
+    <section class="card input-card" aria-labelledby="input-title">
+      <h2 id="input-title">Ввод</h2>
+
+      <label class="field-label" for="password">Пароль</label>
+      <div class="password-row">
+        <input id="password" type="password" autocomplete="new-password"
+               spellcheck="false" placeholder="Введите пароль для проверки">
+        <button id="toggleVisibility" class="ghost-button" type="button">Показать</button>
+      </div>
+
+      <details class="profile">
+        <summary>Дополнительно: личные данные (только для локальной проверки)</summary>
+        <div class="profile-grid">
+          <label>
+            <span>Логин / имя</span>
+            <input id="username" type="text" autocomplete="off" placeholder="например, mylogin">
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="email" type="email" autocomplete="off" placeholder="name@example.com">
+          </label>
+          <label>
+            <span>Год рождения</span>
+            <input id="birthYear" type="text" inputmode="numeric" autocomplete="off" placeholder="2000">
+          </label>
+        </div>
+        <p class="hint">Эти поля нужны только чтобы проверить, не попали ли они в пароль.</p>
+      </details>
+
+      <div class="actions">
+        <button id="generate" class="accent-button" type="button">Сгенерировать надёжный</button>
+        <span id="networkCounter" class="network-counter">Исходящие запросы: 0</span>
+      </div>
+    </section>
+
+    <section id="result" class="card result-card" hidden aria-live="polite">
+      <div class="result-head">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+            <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+            <circle id="gaugeValue" class="gauge-value" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="gauge-label">
+            <strong id="scoreValue">0</strong>
+            <span>из 100</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <span class="eyebrow">Вердикт локальной модели</span>
+          <h2 id="ratingValue">—</h2>
+          <p id="summaryValue"></p>
+          <div class="metrics">
+            <div><span>Энтропия</span><strong id="entropyValue">—</strong></div>
+            <div><span>Эффективная</span><strong id="effectiveValue">—</strong></div>
+            <div><span>Подбор</span><strong id="crackValue">—</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns">
+        <div>
+          <h3>Найденные уязвимости <span id="findingCount" class="count">0</span></h3>
+          <div id="findings" class="findings"></div>
+        </div>
+        <div>
+          <h3>Сильные стороны</h3>
+          <div id="positives" class="positives"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Пароль обрабатывается в JavaScript вашего браузера.</span>
+    <span>Сервер отдаёт только страницу и не видит введённые данные.</span>
+  </footer>
+
+  <script src="/static/analyzer.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
